@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Playground</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">&lt;/&gt; <span>Code</span>Playground</div>
+  <select id="exampleSelect" title="Load an example">
+    <option value="">Load example…</option>
+    <option value="starter">Starter</option>
+    <option value="counter">Counter App</option>
+    <option value="clock">Live Clock</option>
+    <option value="cards">CSS Cards</option>
+  </select>
+  <span class="save-indicator" id="saveIndicator">✓ Saved</span>
+  <div class="spacer"></div>
+  <label class="toggle"><input type="checkbox" id="autoRun" checked> Auto-run</label>
+  <button id="resetBtn" title="Reset to starter code">Reset</button>
+  <button id="downloadBtn" title="Download as a single HTML file">Download</button>
+  <button id="runBtn" class="primary">▶ Run</button>
+</header>
+<main id="mainArea">
+  <section class="editors">
+    <div class="tabs">
+      <div class="tab active" data-tab="html"><span class="dot html"></span>HTML</div>
+      <div class="tab" data-tab="css"><span class="dot css"></span>CSS</div>
+      <div class="tab" data-tab="js"><span class="dot js"></span>JS</div>
+    </div>
+    <div class="editor-wrap">
+      <pre class="highlight active" id="htmlHl" aria-hidden="true"></pre>
+      <pre class="highlight" id="cssHl" aria-hidden="true"></pre>
+      <pre class="highlight" id="jsHl" aria-hidden="true"></pre>
+      <textarea id="htmlCode" class="code active" spellcheck="false"></textarea>
+      <textarea id="cssCode" class="code" spellcheck="false"></textarea>
+      <textarea id="jsCode" class="code" spellcheck="false"></textarea>
+    </div>
+  </section>
+  <div class="divider" id="divider" title="Drag to resize"></div>
+  <section class="right">
+    <div class="preview-bar">Preview <span class="spacer"></span><span class="status" id="status">Ready</span></div>
+    <iframe id="preview" sandbox="allow-scripts allow-modals"></iframe>
+    <div class="console">
+      <div class="console-head">Console <span class="spacer"></span><button id="clearConsole">Clear</button></div>
+      <div id="consoleOut"></div>
+    </div>
+  </section>
+</main>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
